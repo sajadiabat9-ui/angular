@@ -1,0 +1,38 @@
+.hero {
+  background-color: #f0f9ff;
+  text-align: center;
+  padding: 100px 20px;
+}
+
+h1 {
+  color: #0e7490;
+  font-size: 40px;
+}
+
+p {
+  color: #475569;
+  margin-bottom: 30px;
+}
+
+a {
+  display: inline-block;
+  background-color: #0e7490;
+  color: white;
+  padding: 12px 25px;
+  text-decoration: none;
+  border-radius: 6px;
+  margin: 5px;
+}
+
+a:hover {
+  background-color: #0891b2;
+}
+
+.offers {
+  background-color: #e0f2fe;
+  text-align: center;
+  padding: 30px;
+  margin: 20px;
+  border-radius: 10px;
+  color: #0e7490;
+}
