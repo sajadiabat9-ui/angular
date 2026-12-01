@@ -1,0 +1,39 @@
+<div class="hero">
+  <h1>Welcome to ElectroShop</h1>
+  <p>Discover the latest electronic products</p>
+
+  <a routerLink="/products">Shop Now</a>
+</div>
+<div class="overview">
+
+  <h2>ELECTROSHOP OVERVIEW</h2>
+
+  <p>
+    {{ totalProducts }} Total Products |
+    {{ availableProducts }} Available Products
+  </p>
+
+</div>
+<h2 class="section-title">Featured Products</h2>
+
+<div class="featured-container">
+
+  @for (product of featuredProducts; track product.id) {
+
+    <div class="featured-card">
+
+      <img [src]="product.image">
+
+      <h3>{{ product.name }}</h3>
+
+      <p>{{ product.price }} JD</p>
+
+      <a [routerLink]="['/product-details', product.id]">
+        View Details
+      </a>
+
+    </div>
+
+  }
+
+</div>
