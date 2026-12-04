@@ -89,13 +89,13 @@ export class ProductService {
     }
   ];
 
-
+// products
  getProducts(): Product[] {
   return this.products;
 }
 
 
-
+// details
 
 getProductById(id: number): Product | undefined {
   return this.products.find(p => p.id === id);
