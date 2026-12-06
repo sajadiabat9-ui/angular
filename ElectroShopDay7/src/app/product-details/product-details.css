@@ -1,0 +1,34 @@
+.details {
+  border: 1px solid #ddd;
+  padding: 20px;
+  margin: 20px;
+  width: 350px;
+  border-radius: 10px;
+}
+
+img {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+}
+
+.green {
+  color: green;
+}
+
+.red {
+  color: red;
+}
+
+h3 {
+  color: green;
+}
+
+button {
+  background-color: #182438;
+  color: white;
+  padding: 10px;
+  margin: 20px;
+  border: none;
+  cursor: pointer;
+}

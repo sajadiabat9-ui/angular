@@ -1,0 +1,57 @@
+<h1>Shopping Cart</h1>
+
+@if (cartItems().length > 0) {
+
+  <table>
+
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Subtotal</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      @for (item of cartItems(); track item.product.id) {
+
+        <tr>
+
+          <td>{{ item.product.title }}</td>
+
+          <td>{{ item.product.price | currency }}</td>
+
+          <td>{{ item.quantity }}</td>
+
+          <td>
+            {{ item.product.price * item.quantity | currency }}
+          </td>
+
+          <td>
+            <button (click)="removeFromCart(item.product.id)">
+              Remove
+            </button>
+          </td>
+
+        </tr>
+
+      }
+
+    </tbody>
+
+  </table>
+
+  <h2>Grand Total: {{ getTotal() | currency }}</h2>
+
+  <button routerLink="/checkout">Checkout</button>
+
+} @else {
+
+  <h3>Your cart is empty</h3>
+
+  <button routerLink="/products">Continue Shopping</button>
+
+}

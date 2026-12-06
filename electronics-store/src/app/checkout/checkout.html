@@ -1,0 +1,57 @@
+<h1>Checkout</h1>
+
+<form #checkoutForm="ngForm" (ngSubmit)="submitOrder()">
+
+  <label>Customer Name</label>
+
+  <input type="text"
+         name="customerName"
+         [(ngModel)]="customerName"
+         required>
+
+  <label>Email</label>
+
+  <input type="email"
+         name="email"
+         [(ngModel)]="email"
+         email
+         required>
+
+  <label>Phone Number</label>
+
+  <input type="tel"
+         name="phone"
+         [(ngModel)]="phone"
+         required>
+
+  <label>Delivery Address</label>
+
+  <textarea name="address"
+            [(ngModel)]="address"
+            required>
+  </textarea>
+
+  <h3>Order Summary</h3>
+
+  @for (item of cartService.cartItems(); track item.product.id) {
+
+    <p>
+      {{ item.product.title }} × {{ item.quantity }}
+    </p>
+
+  }
+
+  <h2>Total: {{ cartService.getTotal() | currency }}</h2>
+
+  <button type="submit"
+          [disabled]="checkoutForm.invalid ||
+                      submitting() ||
+                      cartService.cartItems().length === 0">
+
+    Confirm Order
+
+  </button>
+
+  <p>{{ error() }}</p>
+
+</form>

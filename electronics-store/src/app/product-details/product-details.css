@@ -1,0 +1,28 @@
+.details-card {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: white;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 4px 15px #00000015;
+}
+
+img {
+  width: 300px;
+  height: 250px;
+  object-fit: contain;
+}
+
+h1 {
+  color: #0f766e;
+}
+
+button {
+  background-color: #0f766e;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}

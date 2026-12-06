@@ -1,0 +1,19 @@
+h1 {
+  font-size: 80px;
+  color: red;
+  text-align: center;
+}
+
+h2, p {
+  text-align: center;
+}
+
+button {
+  display: block;
+  margin: 20px auto;
+  background-color: #182438;
+  color: white;
+  padding: 12px;
+  border: none;
+  cursor: pointer;
+}

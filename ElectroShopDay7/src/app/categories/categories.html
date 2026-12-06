@@ -1,0 +1,71 @@
+<h1>Explore Categories</h1>
+
+@for (category of categories; track category) {
+
+  <button
+    (click)="selectCategory(category)"
+    [ngClass]="selectedCategory === category ? 'active' : 'normal'">
+
+    {{ category | titlecase }}
+    ({{ getCategoryCount(category) }})
+
+  </button>
+
+}
+
+<h2>{{ selectedCategory | titlecase }}</h2>
+
+@switch (selectedCategory) {
+
+  @case ('laptops') {
+    <p>Explore our latest laptops.</p>
+  }
+
+  @case ('smartphones') {
+    <p>Discover our smartphones.</p>
+  }
+
+  @case ('accessories') {
+    <p>Find accessories for your devices.</p>
+  }
+
+  @case ('gaming') {
+    <p>Discover gaming products.</p>
+  }
+
+  @case ('home appliances') {
+    <p>Explore home appliances.</p>
+  }
+
+}
+
+@if (getCategoryProducts().length === 0) {
+
+  <p>No products available in this category.</p>
+
+}
+@else {
+
+  <div class="products">
+
+    @for (product of getCategoryProducts(); track product.id) {
+
+      <div class="product-card">
+
+        <img [src]="product.image" [alt]="product.name">
+
+        <h3>{{ product.name }}</h3>
+
+        <p>{{ product.price | currency:'JOD' }}</p>
+
+        <button [routerLink]="['/product-details', product.id]">
+          View Details
+        </button>
+
+      </div>
+
+    }
+
+  </div>
+
+}

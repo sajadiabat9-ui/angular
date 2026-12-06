@@ -1,0 +1,33 @@
+<h1>Special Offers</h1>
+
+<div class="offers-container">
+
+  @for (product of offers(); track product.id) {
+
+    <div class="offer-card">
+
+      <img [src]="product.thumbnail">
+
+      <h3>{{ product.title }}</h3>
+
+      <span class="discount">
+        {{ product.discountPercentage }}% OFF
+      </span>
+
+      <p class="old-price">
+        {{ product.price | currency }}
+      </p>
+
+      <p class="new-price">
+        {{ calculateDiscount(product.price, product.discountPercentage) | currency }}
+      </p>
+
+      <button [routerLink]="['/product-details', product.id]">
+        View Details
+      </button>
+
+    </div>
+
+  }
+
+</div>

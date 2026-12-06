@@ -1,0 +1,41 @@
+.products {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.product-card {
+  width: 220px;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.available {
+  border: 2px solid green;
+}
+
+.unavailable {
+  border: 2px solid red;
+}
+
+.green {
+  color: green;
+}
+
+.red {
+  color: red;
+}
+
+img {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+}
+
+button {
+  background-color: #182438;
+  color: white;
+  padding: 10px;
+  border: none;
+  cursor: pointer;
+}
