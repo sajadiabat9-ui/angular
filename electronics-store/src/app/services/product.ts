@@ -2,6 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Product } from '../models/product';
+import {  signal } from '@angular/core';
 
 @Injectable({
   providedIn: 'root'
@@ -29,4 +30,25 @@ private apiUrl = 'https://dummyjson.com/products';
 getProductById(id: number): Observable<Product> {
   return this.http.get<Product>(`${this.apiUrl}/${id}`);
 }
+
+
+updateProduct(id: number, product: Product): Observable<Product> {
+
+  return this.http.put<Product>(
+    this.apiUrl + '/' + id,
+    product
+  );
+
+}
+
+deleteProduct(id: number): Observable<Product> {
+
+  return this.http.delete<Product>(
+    this.apiUrl + '/' + id
+  );
+
+}
+updatedProducts = signal<Product[]>([]);
+
+deletedProducts = signal<number[]>([]);
 }

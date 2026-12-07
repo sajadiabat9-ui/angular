@@ -1,0 +1,50 @@
+<h1>Edit Product</h1>
+
+@if (product(); as p) {
+
+  <form (ngSubmit)="updateProduct()">
+
+    <img [src]="p.thumbnail">
+
+    <label>Product Name</label>
+    <input type="text" name="title"
+           [(ngModel)]="p.title" required>
+
+    <label>Description</label>
+    <textarea name="description"
+              [(ngModel)]="p.description"></textarea>
+
+    <label>Price</label>
+    <input type="number" name="price"
+           [(ngModel)]="p.price" min="0" required>
+
+    <label>Brand</label>
+    <input type="text" name="brand"
+           [(ngModel)]="p.brand">
+
+    <label>Category</label>
+    <input type="text" name="category"
+           [(ngModel)]="p.category" required>
+
+    <label>Stock Quantity</label>
+    <input type="number" name="stock"
+           [(ngModel)]="p.stock" min="0" required>
+
+    <label>Discount Percentage</label>
+    <input type="number" name="discount"
+           [(ngModel)]="p.discountPercentage"
+           min="0" max="100">
+
+    <label>Product Image URL</label>
+    <input type="text" name="thumbnail"
+           [(ngModel)]="p.thumbnail">
+
+    <button type="submit">Update Product</button>
+
+    <button type="button" routerLink="/product-management">
+      Back
+    </button>
+
+  </form>
+
+}

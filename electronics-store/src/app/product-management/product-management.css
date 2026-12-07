@@ -1,0 +1,50 @@
+h1 {
+  text-align: center;
+  color: #0f766e;
+  margin: 30px;
+}
+
+table {
+  width: 95%;
+  margin: 30px auto;
+  border-collapse: collapse;
+  background: white;
+}
+
+th {
+  background: #0f766e;
+  color: white;
+}
+
+th, td {
+  padding: 12px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+tr:hover {
+  background: #f0fdfa;
+}
+
+button {
+  border: none;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 4px;
+}
+
+.edit {
+  background: #0f766e;
+}
+
+.delete {
+  background: #dc2626;
+}
